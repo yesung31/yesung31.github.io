@@ -16,11 +16,15 @@ export function ProfileSection({ aboutMe, darkMode, setDarkMode }: ProfileSectio
     <div className="flex flex-row md:flex-col justify-between items-start gap-4 md:gap-0 md:space-y-6">
       {aboutMe.imageUrl && (
         <div className="w-28 sm:w-36 md:w-full flex-shrink-0 order-2 md:order-1">
-          <div className="relative max-h-[42vh] md:w-[65%] aspect-[3/4]">
+          <div
+            className="relative max-h-[42vh] md:w-[65%] aspect-[3/4] select-none [-webkit-touch-callout:none]"
+            onContextMenu={(e) => e.preventDefault()}
+          >
             <img
               src={aboutMe.imageUrl}
               alt={aboutMe.name}
-              className="object-cover rounded-xl w-full h-full shadow-xs"
+              draggable={false}
+              className="object-cover rounded-xl w-full h-full shadow-xs pointer-events-none select-none [-webkit-touch-callout:none]"
             />
           </div>
         </div>
